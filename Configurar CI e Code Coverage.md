@@ -36,7 +36,7 @@ Para gerar o `coverage`, execute:
 npm run coverage
 ```
 
-Após gerar o `coverage` com o `istanbul`, rodar o comando para enviar ao coveralls:
+Após gerar o `coverage` com o `istanbul`, rodar o comando abaixo para enviar ao coveralls (**NA BRANCH MASTER**):
 ```
 npm run coveralls
 ```
