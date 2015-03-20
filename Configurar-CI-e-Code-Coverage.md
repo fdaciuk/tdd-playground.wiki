@@ -1,12 +1,14 @@
-# Travis.CI
+## Travis.CI
+
+http://docs.travis-ci.com/user/languages/javascript-with-nodejs/
 
 ----
 
-# Codeship
+## Codeship
 
 ----
 
-# Coveralls.io (code coverage)
+## Coveralls.io (code coverage)
 
 > Usando travis.ci e https://github.com/cainus/node-coveralls
 
@@ -45,4 +47,6 @@ Após isso, pode remover o diretório `coverage` e o arquivo `.coveralls.yml`.
 
 ----
 
-# Code Climate (climate e code coverage)
+## Code Climate (climate e code coverage)
+
+Configurar pelo Travis: http://docs.travis-ci.com/user/code-climate/
