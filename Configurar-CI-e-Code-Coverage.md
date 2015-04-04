@@ -55,7 +55,9 @@ Para funcionar o code coverage, precisa configurar pelo Travis: http://docs.trav
 
 Não esquecer de adicionar no `before_install` do travis.yml o pacote `codeclimate-test-reporter` para ser instalado globalmente.
 
-**Exemplo do .travis.yml:***
+---
+
+**Exemplo do .travis.yml, com coverage no coveralls e code climate:***
 
 ```yml
 language: node_js
@@ -64,14 +66,20 @@ node_js:
 
 before_install:
   - "npm i -g gulp mocha codeclimate-test-reporter"
+  - "npm i --save coveralls mocha-lcov-reporter"
 
 addons:
   code_climate:
-    repo_token: 667c1b...
+    repo_token: 667c1...
+  coveralls:
+    repo_token: sdo3...
 
 after_script:
-  - cat ./coverage/lcov.info | codeclimate
+  - "cat ./coverage/lcov.info | codeclimate"
+  - "cat ./coverage/lcov.info | ./node_modules/coveralls/bin/coveralls.js"
 ```
+
+---
 
 ## Exemplo do `gulpfile.js` para os testes
 
