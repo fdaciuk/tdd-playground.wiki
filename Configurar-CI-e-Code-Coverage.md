@@ -49,7 +49,29 @@ Após isso, pode remover o diretório `coverage` e o arquivo `.coveralls.yml`.
 
 ## Code Climate (climate e code coverage)
 
-Configurar pelo Travis: http://docs.travis-ci.com/user/code-climate/
+Para fazer o Code Climate funcionar, só precisa logar no site <https://codeclimate.com> e adicionar seu repositório.
+
+Para funcionar o code coverage, precisa configurar pelo Travis: http://docs.travis-ci.com/user/code-climate/
+
+Não esquecer de adicionar no `before_install` do travis.yml o pacote `codeclimate-test-reporter` para ser instalado globalmente.
+
+**Exemplo do .travis.yml:***
+
+```yml
+language: node_js
+node_js:
+  - "0.12"
+
+before_install:
+  - "npm i -g gulp mocha codeclimate-test-reporter"
+
+addons:
+  code_climate:
+    repo_token: 667c1b...
+
+after_script:
+  - cat ./coverage/lcov.info | codeclimate
+```
 
 ## Exemplo do `gulpfile.js` para os testes
 
