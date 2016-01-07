@@ -47,6 +47,30 @@ Após isso, pode remover o diretório `coverage` e o arquivo `.coveralls.yml`.
 
 ----
 
+## Coveralls + CircleCI
+
+Instalar mesmas dependências acima, usadas para o travis;
+
+Gerar o coverage com o istanbul;
+
+criar um arquivo circle.yml na raiz do projeto, com o conteúdo:
+
+```
+machine:
+  environment:
+    COVERALLS_REPO_TOKEN: <chave_do_coveralls>
+  node:
+    version: 4.2.2
+
+test:
+  post:
+    - cat ./coverage/lcov.info | ./node_modules/coveralls/bin/coveralls.js
+```
+
+A versão do Node depende do que você vai precisar no momento. Se não passar a versão, o CircleCI vai usar a versão 0.10.
+
+---
+
 ## Code Climate (climate e code coverage)
 
 Para fazer o Code Climate funcionar, só precisa logar no site <https://codeclimate.com> e adicionar seu repositório.
